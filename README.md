@@ -11,6 +11,12 @@ A tiny (~4 MB), native Windows 11 Rust utility that automatically puts new photo
 - **Direct Portable Download:** [Latest GitHub Release (`SnapPaste.exe`)](https://github.com/Aussie-App-Studio/SnapPaste/releases/latest) — download and double-click `SnapPaste.exe` (no installer required).
 - **Privacy Policy:** [aussie-app-studio.github.io/SnapPaste/privacy-policy.html](https://aussie-app-studio.github.io/SnapPaste/privacy-policy.html)
 
+## Quick Setup (1 minute)
+
+1. Link your Android phone to Windows 11 via **Phone Link / Link to Windows**.
+2. In Windows **Settings → Bluetooth & devices → Mobile devices → Manage devices**, turn on **Show mobile device in File Explorer**.
+3. Run `SnapPaste.exe` — it automatically finds your phone's `DCIM` folder (`Camera` + `Screenshots`) and stays ready in your system tray.
+
 ---
 
 ## How It Works
