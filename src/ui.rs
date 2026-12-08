@@ -334,13 +334,13 @@ impl eframe::App for SnapPasteApp {
                             self.cfg.only_when_app_open = false;
                             self.persist();
                         }
-                        if segment_button(ui, "Specific App", self.cfg.only_when_app_open) {
+                        if segment_button(ui, "Specific Apps", self.cfg.only_when_app_open) {
                             self.cfg.only_when_app_open = true;
                             self.persist();
                         }
                         if self.cfg.only_when_app_open {
                             let edit = egui::TextEdit::singleline(&mut self.cfg.target_process)
-                                .hint_text("e.g. Antigravity.exe")
+                                .hint_text("e.g. Antigravity.exe, Code.exe")
                                 .desired_width(ui.available_width())
                                 .margin(Margin::symmetric(8.0, 5.0));
                             if ui.add(edit).lost_focus() {

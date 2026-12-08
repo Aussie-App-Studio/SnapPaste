@@ -212,17 +212,22 @@ where
                 continue;
             }
 
-            if cfg.only_when_app_open
-                && !cfg.target_process.trim().is_empty()
-                && !is_process_running(cfg.target_process.trim())
-            {
-                let msg = format!("Idle ({} not open)", cfg.target_process.trim());
-                if state.status != msg {
-                    state.status = msg;
-                    save_state(&state);
+            if cfg.only_when_app_open {
+                let targets: Vec<&str> = cfg
+                    .target_process
+                    .split(',')
+                    .map(|s| s.trim())
+                    .filter(|s| !s.is_empty())
+                    .collect();
+                if !targets.is_empty() && !targets.iter().any(|t| is_process_running(t)) {
+                    let msg = format!("Idle (waiting for {})", targets.join(", "));
+                    if state.status != msg {
+                        state.status = msg;
+                        save_state(&state);
+                    }
+                    std::thread::sleep(Duration::from_secs(3));
+                    continue;
                 }
-                std::thread::sleep(Duration::from_secs(3));
-                continue;
             }
 
             if !is_workstation_unlocked() {
