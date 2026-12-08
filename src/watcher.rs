@@ -212,8 +212,11 @@ where
                 continue;
             }
 
-            if !is_process_running(&cfg.target_process) {
-                let msg = format!("Idle ({} not open)", cfg.target_process);
+            if cfg.only_when_app_open
+                && !cfg.target_process.trim().is_empty()
+                && !is_process_running(cfg.target_process.trim())
+            {
+                let msg = format!("Idle ({} not open)", cfg.target_process.trim());
                 if state.status != msg {
                     state.status = msg;
                     save_state(&state);

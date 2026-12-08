@@ -163,7 +163,7 @@ impl eframe::App for SnapPasteApp {
                     ui.vertical(|ui| {
                         ui.label(RichText::new("SnapPaste").size(20.0).strong().color(TEXT_PRIMARY));
                         ui.label(
-                            RichText::new("Phone photos → Clipboard for Antigravity")
+                            RichText::new("Phone photos → PC clipboard, automatically")
                                 .size(12.0)
                                 .color(TEXT_MUTED),
                         );
@@ -284,7 +284,7 @@ impl eframe::App for SnapPasteApp {
                         );
                         ui.label(
                             RichText::new(
-                                "Snap a photo on your phone while Antigravity is open and it will appear here automatically.",
+                                "Snap a photo or screenshot on your phone and it will appear here ready to Ctrl+V.",
                             )
                             .size(12.0)
                             .color(TEXT_MUTED),
@@ -320,6 +320,30 @@ impl eframe::App for SnapPasteApp {
                         if ui.add(browse).clicked() {
                             if let Some(dir) = rfd::FileDialog::new().pick_folder() {
                                 self.cfg.watch_folder = dir.to_string_lossy().to_string();
+                                self.persist();
+                            }
+                        }
+                    });
+
+                    ui.add_space(10.0);
+
+                    // Active When (Any App vs Specific App)
+                    ui.label(RichText::new("Active When").size(12.5).color(TEXT_PRIMARY));
+                    ui.horizontal(|ui| {
+                        if segment_button(ui, "Any App", !self.cfg.only_when_app_open) {
+                            self.cfg.only_when_app_open = false;
+                            self.persist();
+                        }
+                        if segment_button(ui, "Specific App", self.cfg.only_when_app_open) {
+                            self.cfg.only_when_app_open = true;
+                            self.persist();
+                        }
+                        if self.cfg.only_when_app_open {
+                            let edit = egui::TextEdit::singleline(&mut self.cfg.target_process)
+                                .hint_text("e.g. Antigravity.exe")
+                                .desired_width(ui.available_width())
+                                .margin(Margin::symmetric(8.0, 5.0));
+                            if ui.add(edit).lost_focus() {
                                 self.persist();
                             }
                         }
@@ -445,7 +469,7 @@ fn load_window_icon() -> Option<egui::IconData> {
 
 pub fn run_ui() {
     let mut vp = egui::ViewportBuilder::default()
-        .with_inner_size([460.0, 580.0])
+        .with_inner_size([460.0, 625.0])
         .with_resizable(false)
         .with_title("SnapPaste");
     if let Some(icon) = load_window_icon() {

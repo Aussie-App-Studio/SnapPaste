@@ -1,6 +1,6 @@
 # SnapPaste
 
-A tiny (~4 MB), native Windows 11 Rust utility that automatically puts new photos and screenshots from your phone onto your PC clipboard — ready to `Ctrl+V` straight into Antigravity (or any app) within seconds.
+A tiny (~4 MB), native Windows 11 Rust utility that automatically puts new photos and screenshots from your phone onto your PC clipboard — ready to `Ctrl+V` straight into any app within seconds.
 
 **Free. Open source (GPLv3). No ads, no accounts, no tracking, no internet access, and no extra app on your phone.**
 
@@ -15,7 +15,7 @@ A tiny (~4 MB), native Windows 11 Rust utility that automatically puts new photo
 
 ## How It Works
 
-SnapPaste watches your existing Windows 11 **Phone Link / Cross Device** folder (`DCIM\Camera` and `DCIM\Screenshots`) in the background. When you take a photo or screenshot on your phone while Antigravity is open and you're actively at your PC:
+SnapPaste watches your existing Windows 11 **Phone Link / Cross Device** folder (`DCIM\Camera` and `DCIM\Screenshots`) in the background. When you take a photo or screenshot on your phone while you're actively at your PC:
 
 1. SnapPaste detects the new photo wirelessly (via Windows Cross Device).
 2. Auto-rotates portrait photos using EXIF orientation and optionally resizes them (`2048px` default for crisp OCR + fast pasting).
@@ -27,7 +27,7 @@ SnapPaste watches your existing Windows 11 **Phone Link / Cross Device** folder 
 ## Features
 
 - **Zero extra phone apps:** Uses Windows 11's built-in Link to Windows / Cross Device file sync — nothing to install on your phone.
-- **Smart activation:** Only runs when `Antigravity.exe` is open, Windows is unlocked, and you've recently used your mouse/keyboard. Never triggers while you're away or off Wi-Fi.
+- **Smart activation:** Works with **any app** while your PC is unlocked and active, or optionally restrict it to a **specific app** (e.g., `Antigravity.exe`, `Code.exe`, `chrome.exe`). Never triggers while you're away or locked.
 - **EXIF auto-rotation:** Portrait phone photos automatically rotate upright before copying.
 - **Fast OCR-friendly resizing:** Choose between **2048px** (recommended for crisp OCR + fast paste), **1920px**, or **Original** full resolution.
 - **Clear after first paste:** Automatically clears the clipboard right after you paste once so you never accidentally paste the photo a second time — with a **Copy Again** button in the UI if you ever want it again.

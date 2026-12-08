@@ -23,6 +23,8 @@ impl ResizeMode {
 pub struct Config {
     pub watch_folder: String,
     pub target_process: String,
+    #[serde(default)]
+    pub only_when_app_open: bool,
     pub paused: bool,
     #[serde(default)]
     pub paused_until_epoch: Option<u64>,
@@ -45,6 +47,7 @@ impl Default for Config {
         Self {
             watch_folder: detect_default_camera_folder(),
             target_process: "Antigravity.exe".to_string(),
+            only_when_app_open: false,
             paused: false,
             paused_until_epoch: None,
             resize_mode: ResizeMode::Max2048,
