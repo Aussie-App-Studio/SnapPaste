@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SnapPaste</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --callout-bg: #eff6ff;
+      --callout-border: #bfdbfe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --border: #1e293b;
+        --accent: #60a5fa;
+        --callout-bg: #172554;
+        --callout-border: #1e40af;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.85rem; line-height: 1.25; }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta { color: var(--subtle); font-size: 0.92rem; margin-bottom: 20px; }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Privacy Policy — SnapPaste</h1>
+    <div class="meta">Effective Date: December 8, 2026 &middot; Publisher: Aussie App Studio</div>
+
+    <div class="callout">
+      <strong>Short version:</strong> SnapPaste runs 100% locally on your Windows PC. It makes <strong>zero internet requests</strong>, collects <strong>no personal data</strong>, has <strong>no analytics or telemetry</strong>, and never uploads your photos anywhere.
+    </div>
+
+    <h2>1. Data We Collect</h2>
+    <p>
+      <strong>None.</strong> SnapPaste does not collect, transmit, store remotely, or share any personal information, usage telemetry, crash reports, or media files.
+    </p>
+
+    <h2>2. How SnapPaste Works Locally</h2>
+    <ul>
+      <li><strong>Watched Folder:</strong> SnapPaste monitors only the local folder you configure (by default, your Windows 11 Cross Device camera folder such as <code>%USERPROFILE%\CrossDevice\...\storage\DCIM</code>) to detect newly synced photos and screenshots.</li>
+      <li><strong>Clipboard &amp; Image Processing:</strong> When a new photo appears while your target app (such as Antigravity) is running and your PC is unlocked and active, SnapPaste reads the image locally, applies EXIF orientation and your chosen resize setting in memory, and places it on the Windows clipboard.</li>
+      <li><strong>No Network Access:</strong> SnapPaste opens no network sockets and sends no HTTP or telemetry traffic. Any wireless transfer between your phone and PC is handled exclusively by Windows' built-in Link to Windows / Cross Device feature under Microsoft's Privacy Statement.</li>
+    </ul>
+
+    <h2>3. Windows Registry &amp; System Access</h2>
+    <ul>
+      <li><strong>Start with Windows (optional):</strong> When enabled, SnapPaste writes a standard per-user startup entry under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run\SnapPaste</code>.</li>
+      <li><strong>Mute Duplicate Windows Popup (optional):</strong> When enabled, SnapPaste sets <code>Enabled = 0</code> on Windows' per-user <code>NewPhotoToast</code> notification keys under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings</code> so you don't receive duplicate photo notifications. Toggling this off immediately restores the default Windows setting.</li>
+      <li><strong>Process &amp; Idle Checks:</strong> SnapPaste checks locally whether your target process is running, whether your workstation is unlocked, and how long since your last mouse/keyboard input so it stays idle when you are away from your PC. No keystrokes or mouse movements are ever recorded.</li>
+    </ul>
+
+    <h2>4. Local Storage, Retention &amp; Deletion</h2>
+    <p>
+      SnapPaste stores only its configuration (<code>config.json</code>), current status (<code>state.json</code>), and a small preview thumbnail of the most recently synced photo (<code>last_photo.png</code>) locally in <code>%APPDATA%\SnapPaste\</code>.
+    </p>
+    <ul>
+      <li>You can delete <code>%APPDATA%\SnapPaste\</code> at any time to permanently remove all local app data.</li>
+      <li>No data is stored on any external server.</li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      SnapPaste does not knowingly collect any personal information from anyone, including children under 13 (or the equivalent minimum age in your jurisdiction), because the app collects no personal data at all.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      If we update this Privacy Policy, the revised version and updated effective date will be published on this page.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      Questions about this Privacy Policy can be directed to <strong>Aussie App Studio</strong>:<br />
+      Email: <a href="mailto:aussieappstudio@gmail.com">aussieappstudio@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
