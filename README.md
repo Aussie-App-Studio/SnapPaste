@@ -28,23 +28,9 @@ SnapPaste watches your existing Windows 11 **Phone Link / Cross Device** folder 
 - **Smart activation:** Only runs when `Antigravity.exe` is open, Windows is unlocked, and you've recently used your mouse/keyboard. Never triggers while you're away or off Wi-Fi.
 - **EXIF auto-rotation:** Portrait phone photos automatically rotate upright before copying.
 - **Fast OCR-friendly resizing:** Choose between **2048px** (recommended for crisp OCR + fast paste), **1920px**, or **Original** full resolution.
-- **Clear after first paste:** Uses native Win32 delayed clipboard rendering (`WM_RENDERFORMAT`) to automatically clear the clipboard right after you paste once — with a **Copy Again** button in the UI if you ever want it a second time.
+- **Clear after first paste:** Automatically clears the clipboard right after you paste once so you never accidentally paste the photo a second time — with a **Copy Again** button in the UI if you ever want it again.
 - **Mute duplicate Windows popups:** One-click toggle to mute Windows' duplicate *"New photo — via Mobile devices"* toast while keeping calls, messages, and other Phone Link notifications untouched.
 - **Ultra-lightweight two-mode architecture:** Single standalone Rust `.exe` (~4 MB). The background tray daemon uses ~0% CPU and **0 MB of UI/GPU memory** when closed — clicking the tray icon spawns the settings window on demand and exits cleanly when closed.
-
----
-
-## Building from Source
-
-Requires Rust (`cargo` / `rustc`) on Windows 10/11:
-
-```powershell
-git clone https://github.com/Aussie-App-Studio/SnapPaste.git
-cd SnapPaste
-cargo build --release
-```
-
-The standalone binary is built at `target\release\snappaste.exe`.
 
 ---
 
