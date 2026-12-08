@@ -4,6 +4,8 @@ A tiny (~4 MB), native Windows 11 Rust utility that automatically puts new photo
 
 **Free. Open source (GPLv3). No ads, no accounts, no tracking, no internet access, and no extra app on your phone.**
 
+![SnapPaste Hero Banner](docs/images/Hero-16x9.jpg)
+
 ## Download
 
 - **Direct Portable Download:** [Latest GitHub Release (`SnapPaste.exe`)](https://github.com/Aussie-App-Studio/SnapPaste/releases/latest) — download and double-click `SnapPaste.exe` (no installer required).
